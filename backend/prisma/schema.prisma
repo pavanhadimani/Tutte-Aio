@@ -1,0 +1,568 @@
+// Prisma Schema for CITNC College ERP System
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ==================== ENUMS ====================
+
+enum UserRole {
+  STUDENT
+  LIBRARY_STAFF
+  HOD
+  ACCOUNTS_SECTION
+  EXAM_SECTION
+  ADMIN
+  FACULTY
+  STAFF
+}
+
+enum Department {
+  CSE
+  ISE
+  ECE
+  EEE
+  MECH
+  CIVIL
+  MBA
+  MCA
+}
+
+enum Semester {
+  SEM_1
+  SEM_2
+  SEM_3
+  SEM_4
+  SEM_5
+  SEM_6
+  SEM_7
+  SEM_8
+}
+
+enum NOCType {
+  TRANSFER_CERTIFICATE
+  COURSE_COMPLETION
+  INTERNSHIP
+  SCHOLARSHIP
+  EXAM_HALL_TICKET
+  LIBRARY_CLEARANCE
+  FEE_CLEARANCE
+  OTHER
+}
+
+enum NOCStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  CANCELLED
+}
+
+enum ApprovalStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum EventType {
+  INTERNAL_TEST
+  PRACTICAL
+  SEMESTER_EXAM
+  ASSIGNMENT
+  PROJECT_SUBMISSION
+  VIVA
+  WORKSHOP
+  OTHER
+}
+
+enum DocCategory {
+  ID_PROOF
+  CERTIFICATE
+  MARKSHEET
+  PHOTO
+  SCHOLARSHIP_DOC
+  INTERNSHIP_DOC
+  OTHER
+}
+
+enum PaymentStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  REFUNDED
+}
+
+enum VerificationStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
+enum PaymentMode {
+  CASH
+  ONLINE
+  CHEQUE
+  DD
+  UPI
+}
+
+// ==================== USER MODELS ====================
+
+model User {
+  id                String    @id @default(uuid())
+  collegeEmail      String    @unique // Primary identifier (ends with .nc@cambridge.edu.in)
+  phoneNumber       String    @unique
+  name              String
+  usn               String    @unique // Student USN
+  
+  // Verification flags
+  isEmailVerified   Boolean   @default(false)
+  isPhoneVerified   Boolean   @default(false)
+  isActive          Boolean   @default(true)
+  
+  // Student-specific fields
+  department        Department
+  semester          Semester
+  
+  // Timestamps
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+  lastLoginAt       DateTime?
+  
+  // Relations
+  otps              OTP[]
+  nocRequests       NOCRequest[]
+  auditLogs         AuditLog[]
+  documents         Document[]
+  feeTransactions   FeeTransaction[]
+  
+  @@index([collegeEmail])
+  @@index([usn])
+  @@index([department, semester])
+  @@map("users")
+}
+
+model Staff {
+  id                String    @id @default(uuid())
+  staffId           String    @unique // Staff ID (e.g., FAC001, HOD-CSE)
+  collegeEmail      String    @unique
+  phoneNumber       String    @unique
+  name              String
+  role              UserRole  // FACULTY, HOD, LIBRARY_STAFF, etc.
+  password          String    // Hashed password
+  
+  // Staff-specific fields
+  department        Department?
+  designation       String?   // Professor, Assistant Professor, HOD, etc.
+  
+  // Verification flags
+  isEmailVerified   Boolean   @default(false)
+  isPhoneVerified   Boolean   @default(false)
+  isActive          Boolean   @default(true)
+  
+  // Timestamps
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+  lastLoginAt       DateTime?
+  
+  // Relations
+  nocApprovals      NOCApproval[]
+  auditLogs         AuditLog[]
+  createdEvents     AcademicEvent[] @relation("EventCreator")
+  uploadedMaterials StudyMaterial[]
+  verifiedPayments  FeeTransaction[]
+  
+  @@index([collegeEmail])
+  @@index([staffId])
+  @@index([role])
+  @@index([department])
+  @@map("staff")
+}
+
+// ==================== AUTHENTICATION ====================
+
+model OTP {
+  id            String    @id @default(uuid())
+  userId        String
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  otpCode       String
+  purpose       String    // 'EMAIL_VERIFICATION', 'PHONE_VERIFICATION', 'LOGIN'
+  expiresAt     DateTime
+  isUsed        Boolean   @default(false)
+  
+  createdAt     DateTime  @default(now())
+  
+  @@index([userId])
+  @@index([otpCode])
+  @@map("otps")
+}
+
+// ==================== NOC SYSTEM ====================
+
+model NOCRequest {
+  id                String      @id @default(uuid())
+  studentId         String
+  student           User        @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  
+  nocType           NOCType
+  reason            String      @db.Text
+  additionalDetails String?     @db.Text
+  supportingDocs    String?     @db.Text // JSON array of file paths
+  
+  overallStatus     NOCStatus   @default(PENDING)
+  
+  // Final NOC document
+  finalNOCPath      String?
+  issuedAt          DateTime?
+  
+  // Timestamps
+  createdAt         DateTime    @default(now())
+  updatedAt         DateTime    @updatedAt
+  
+  // Relations
+  approvals         NOCApproval[]
+  
+  @@index([studentId])
+  @@index([overallStatus])
+  @@index([createdAt])
+  @@map("noc_requests")
+}
+
+model NOCApproval {
+  id            String          @id @default(uuid())
+  nocRequestId  String
+  nocRequest    NOCRequest      @relation(fields: [nocRequestId], references: [id], onDelete: Cascade)
+  
+  approverId    String
+  approver      Staff           @relation(fields: [approverId], references: [id])
+  approverRole  UserRole        // LIBRARY_STAFF, HOD, ACCOUNTS_SECTION, EXAM_SECTION, FACULTY
+  
+  status        ApprovalStatus  @default(PENDING)
+  remarks       String?         @db.Text
+  
+  approvedAt    DateTime?
+  rejectedAt    DateTime?
+  
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+  
+  @@unique([nocRequestId, approverRole])
+  @@index([nocRequestId])
+  @@index([approverId])
+  @@map("noc_approvals")
+}
+
+// ==================== AUDIT & LOGS ====================
+
+model AuditLog {
+  id            String    @id @default(uuid())
+  userId        String?
+  user          User?     @relation(fields: [userId], references: [id])
+  
+  staffId       String?
+  staff         Staff?    @relation(fields: [staffId], references: [id])
+  
+  action        String    // 'LOGIN', 'NOC_SUBMIT', 'NOC_APPROVE', 'NOC_REJECT', etc.
+  entity        String    // 'USER', 'STAFF', 'NOC_REQUEST', etc.
+  entityId      String?
+  details       String?   @db.Text // JSON object with additional details
+  ipAddress     String?
+  userAgent     String?   @db.Text
+  
+  createdAt     DateTime  @default(now())
+  
+  @@index([userId])
+  @@index([staffId])
+  @@index([action])
+  @@index([createdAt])
+  @@map("audit_logs")
+}
+
+// ==================== FUTURE MODULE PLACEHOLDERS ====================
+// These will be fully implemented in Phase 3+
+
+model Course {
+  id            String    @id @default(uuid())
+  code          String    @unique
+  name          String
+  department    Department
+  credits       Int
+  semester      Semester
+  
+  isActive      Boolean   @default(true)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  
+  @@map("courses")
+}
+
+model FeeStructure {
+  id            String      @id @default(uuid())
+  department    Department
+  semester      Semester
+  academicYear  String
+  
+  tuitionFee    Decimal     @db.Decimal(10, 2)
+  examFee       Decimal     @db.Decimal(10, 2)
+  libraryFee    Decimal     @db.Decimal(10, 2)
+  otherFees     Decimal     @db.Decimal(10, 2)
+  totalFee      Decimal     @db.Decimal(10, 2)
+  
+  // Relations
+  transactions  FeeTransaction[]
+  
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+  
+  @@map("fee_structures")
+}
+
+model Notice {
+  id            String    @id @default(uuid())
+  title         String
+  content       String    @db.Text
+  targetRoles   String    @db.Text // JSON array of roles
+  
+  isActive      Boolean   @default(true)
+  publishedAt   DateTime?
+  expiresAt     DateTime?
+  
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  
+  @@map("notices")
+}
+
+// ==================== ACADEMIC EVENTS SYSTEM ====================
+
+model AcademicEvent {
+  id            String      @id @default(uuid())
+  title         String
+  description   String?     @db.Text
+  eventType     EventType
+  
+  // Academic context
+  department    Department
+  semester      Semester
+  subject       String?
+  section       String?     // Optional - null means all sections
+  
+  // Schedule details
+  scheduledAt   DateTime
+  endTime       DateTime?
+  venue         String?
+  duration      Int?        // in minutes
+  
+  // Additional info
+  instructions  String?     @db.Text
+  syllabus      String?     @db.Text
+  maxMarks      Int?
+  
+  // Created by staff
+  createdById   String?
+  createdBy     Staff?      @relation("EventCreator", fields: [createdById], references: [id])
+  
+  isActive      Boolean     @default(true)
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+  
+  @@index([department, semester])
+  @@index([scheduledAt])
+  @@index([eventType])
+  @@map("academic_events")
+}
+
+// ==================== STUDY MATERIALS SYSTEM ====================
+
+model StudyMaterial {
+  id            String      @id @default(uuid())
+  title         String
+  description   String?     @db.Text
+  
+  // File information
+  fileName      String
+  filePath      String
+  fileType      String      // PDF, PPT, DOC, DOCX, etc.
+  fileSize      Int         // in bytes
+  
+  // Academic context
+  department    Department
+  semester      Semester
+  subject       String
+  category      String?     // NOTES, LAB_MANUAL, QUESTION_PAPER, SYLLABUS, etc.
+  
+  // Upload details
+  uploadedById  String
+  uploadedBy    Staff       @relation(fields: [uploadedById], references: [id])
+  uploadedAt    DateTime    @default(now())
+  
+  // Tracking
+  downloads     Int         @default(0)
+  isActive      Boolean     @default(true)
+  
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+  
+  @@index([department, semester])
+  @@index([subject])
+  @@index([uploadedById])
+  @@map("study_materials")
+}
+
+// ==================== DOCUMENT VAULT SYSTEM ====================
+
+model Document {
+  id            String      @id @default(uuid())
+  userId        String
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  title         String
+  description   String?     @db.Text
+  category      DocCategory
+  
+  // File information
+  fileName      String
+  filePath      String
+  fileType      String      // PDF, JPG, PNG, etc.
+  fileSize      Int         // in bytes
+  
+  uploadedAt    DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+  
+  @@index([userId])
+  @@index([category])
+  @@map("documents")
+}
+
+// ==================== FEE MANAGEMENT SYSTEM ====================
+
+model FeeTransaction {
+  id              String        @id @default(uuid())
+  userId          String
+  user            User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  feeStructureId  String?
+  feeStructure    FeeStructure? @relation(fields: [feeStructureId], references: [id])
+  
+  // Transaction details
+  transactionId   String?       @unique
+  receiptNumber   String?       @unique
+  amountPaid      Decimal       @db.Decimal(10, 2)
+  paymentMode     PaymentMode
+  status          PaymentStatus @default(PENDING)
+  
+  // Payment breakdown
+  feeCategory     String        // TUITION, EXAM, LIBRARY, etc.
+  academicYear    String
+  semester        Semester
+  
+  // Payment screenshot for UPI/Online payments
+  paymentScreenshot String?     // File path to uploaded screenshot
+  upiTransactionId  String?     // UPI transaction ID from screenshot
+  
+  // Verification details
+  verificationStatus VerificationStatus @default(PENDING)
+  verificationRemarks String?   @db.Text
+  verifiedAt         DateTime?
+  
+  // Additional info
+  remarks         String?       @db.Text
+  paidAt          DateTime?
+  verifiedById    String?
+  verifiedBy      Staff?        @relation(fields: [verifiedById], references: [id])
+  
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  
+  @@index([userId])
+  @@index([status])
+  @@index([verificationStatus])
+  @@index([academicYear])
+  @@map("fee_transactions")
+}
+
+// ==================== CHATBOT / FAQ SYSTEM ====================
+
+model FAQEntry {
+  id            Int         @id @default(autoincrement())
+  question      String      @db.Text
+  answer        String      @db.Text
+  category      String      // ADMISSION, FEES, EXAMS, LIBRARY, etc.
+  keywords      String?     @db.Text // JSON array for keyword matching
+  
+  // Tracking
+  viewCount     Int         @default(0)
+  isActive      Boolean     @default(true)
+  
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+  
+  @@index([category])
+  @@index([isActive])
+  @@map("faq_entries")
+}
+
+// ==================== TIMETABLE SYSTEM ====================
+
+model Subject {
+  id            Int         @id @default(autoincrement())
+  code          String      @unique // e.g., "BCS301", "BCS304"
+  name          String      // e.g., "Operating Systems", "Data Structures"
+  faculty       String      // e.g., "Prof. Pushpa", "Prof. Prabha Naik"
+  category      String?     // "CORE", "INTEGRATED", "ELECTIVE"
+  credits       Int         @default(0)
+  
+  // Academic details
+  department    Department
+  semester      Semester
+  section       String?     // e.g., "C", "A", "B"
+  
+  isActive      Boolean     @default(true)
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+  
+  // Relations
+  timetable     Timetable[]
+  
+  @@index([code])
+  @@index([department, semester])
+  @@map("subjects")
+}
+
+model Timetable {
+  id            Int       @id @default(autoincrement())
+  
+  // Day and time information
+  dayOfWeek     Int       // 1 = Monday, 2 = Tuesday, ..., 6 = Saturday
+  startTime     String    // "08:30", "09:20" (HH:mm format)
+  endTime       String    // "09:20", "10:10" (HH:mm format)
+  
+  // Subject relation
+  subjectId     Int
+  subject       Subject   @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  
+  // Academic context
+  department    Department
+  semester      Semester
+  section       String?   // e.g., "C"
+  room          String?   // Room number specific to section (e.g., "56", "LAB 2, 3", "IoT Lab")
+  
+  // Slot information (for display)
+  slotNumber    Int?      // 1, 2, 3, 4, 5, 6, 7, 8
+  isBreak       Boolean   @default(false) // For lunch/tea breaks
+  
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  
+  @@index([department, semester, section])
+  @@index([dayOfWeek])
+  @@index([subjectId])
+  @@map("timetable")
+}
+
+

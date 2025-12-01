@@ -1,0 +1,823 @@
+INFO 2025-06-15 18:14:07,749 wasyncore 14872 22908 Serving on http://0.0.0.0:8000
+INFO 2025-06-15 18:21:41,913 wasyncore 16376 14968 Serving on http://0.0.0.0:8000
+INFO 2025-06-15 18:22:53,921 wasyncore 20096 9208 Serving on http://0.0.0.0:8000
+WARNING 2025-06-15 18:23:40,875 log 20096 23036 Not Found: /api/
+ERROR 2025-06-15 18:27:08,106 exception 20096 8816 Invalid HTTP_HOST header: '192.168.1.146:8000'. You may need to add '192.168.1.146' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\utils\deprecation.py", line 128, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\http\request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: '192.168.1.146:8000'. You may need to add '192.168.1.146' to ALLOWED_HOSTS.
+WARNING 2025-06-15 18:27:08,119 log 20096 8816 Bad Request: /
+INFO 2025-06-15 18:27:28,051 wasyncore 22296 19876 Serving on http://0.0.0.0:8000
+WARNING 2025-06-15 18:27:52,252 log 22296 13536 Method Not Allowed: /api/auth/login/
+WARNING 2025-06-15 18:32:07,893 log 22296 21720 Bad Request: /api/auth/login/
+INFO 2025-06-15 19:24:45,169 autoreload 20936 4680 Watching for file changes with StatReloader
+INFO 2025-06-15 19:31:14,170 autoreload 20672 27484 Watching for file changes with StatReloader
+WARNING 2025-06-15 19:31:36,971 log 20672 21656 Forbidden: /api/auth/profile/
+WARNING 2025-06-15 19:31:36,974 basehttp 20672 21656 "GET /api/auth/profile/ HTTP/1.1" 403 27
+WARNING 2025-06-15 19:31:36,985 log 20672 19300 Forbidden: /api/auth/profile/
+WARNING 2025-06-15 19:31:36,987 basehttp 20672 19300 "GET /api/auth/profile/ HTTP/1.1" 403 27
+INFO 2025-06-15 19:31:39,662 basehttp 20672 19300 "POST /api/auth/login/ HTTP/1.1" 200 277
+INFO 2025-06-15 19:31:39,739 basehttp 20672 19300 "GET /api/auth/profile/ HTTP/1.1" 200 162
+INFO 2025-06-15 19:31:39,773 basehttp 20672 21656 "GET /api/dashboard/student/ HTTP/1.1" 200 1878
+INFO 2025-06-15 19:31:39,798 basehttp 20672 19300 "GET /api/dashboard/student/ HTTP/1.1" 200 1878
+INFO 2025-06-15 19:31:50,474 basehttp 20672 19300 "GET /api/dashboard/student/ HTTP/1.1" 200 1878
+INFO 2025-06-15 19:31:50,496 basehttp 20672 21656 "GET /api/dashboard/student/ HTTP/1.1" 200 1878
+INFO 2025-06-15 19:33:57,893 basehttp 20672 15892 "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+INFO 2025-06-15 19:33:58,980 basehttp 20672 15892 "POST /api/auth/login/ HTTP/1.1" 200 277
+INFO 2025-06-15 19:33:59,129 basehttp 20672 15892 "OPTIONS /api/dashboard/student/ HTTP/1.1" 200 0
+INFO 2025-06-15 19:33:59,140 basehttp 20672 15892 "OPTIONS /api/dashboard/student/ HTTP/1.1" 200 0
+INFO 2025-06-15 19:33:59,147 basehttp 20672 8600 "OPTIONS /api/auth/profile/ HTTP/1.1" 200 0
+INFO 2025-06-15 19:33:59,185 basehttp 20672 15892 "GET /api/auth/profile/ HTTP/1.1" 200 162
+INFO 2025-06-15 19:33:59,238 basehttp 20672 26092 "GET /api/dashboard/student/ HTTP/1.1" 200 1878
+INFO 2025-06-15 19:33:59,266 basehttp 20672 15892 "GET /api/dashboard/student/ HTTP/1.1" 200 1878
+INFO 2025-06-15 19:36:39,283 basehttp 20672 15892 "GET /api/auth/profile/ HTTP/1.1" 200 162
+INFO 2025-06-15 19:36:39,289 basehttp 20672 26092 "GET /api/auth/profile/ HTTP/1.1" 200 162
+INFO 2025-06-15 19:36:39,859 basehttp 20672 26092 "GET /api/dashboard/student/ HTTP/1.1" 200 1878
+INFO 2025-06-15 19:36:39,888 basehttp 20672 15892 "GET /api/dashboard/student/ HTTP/1.1" 200 1878
+INFO 2025-06-15 19:39:08,798 autoreload 2520 14972 Watching for file changes with StatReloader
+INFO 2025-06-15 19:39:20,512 basehttp 2520 12504 "GET /api/auth/profile/ HTTP/1.1" 200 162
+INFO 2025-06-15 19:39:20,523 basehttp 2520 14332 "GET /api/auth/profile/ HTTP/1.1" 200 162
+INFO 2025-06-15 19:39:21,020 basehttp 2520 14332 "GET /api/auth/profile/ HTTP/1.1" 200 162
+INFO 2025-06-15 19:39:21,033 basehttp 2520 12504 "GET /api/auth/profile/ HTTP/1.1" 200 162
+INFO 2025-06-15 19:40:08,751 basehttp 2520 12504 "OPTIONS /api/noc/requests/ HTTP/1.1" 200 0
+INFO 2025-06-15 19:40:08,777 basehttp 2520 12504 "POST /api/noc/requests/ HTTP/1.1" 201 111
+INFO 2025-06-15 19:40:08,859 basehttp 2520 12504 "GET /api/dashboard/student/ HTTP/1.1" 200 2429
+INFO 2025-06-15 19:40:08,887 basehttp 2520 14332 "GET /api/dashboard/student/ HTTP/1.1" 200 2429
+INFO 2025-06-15 19:53:47,200 basehttp 2520 32620 "GET /api/dashboard/student/ HTTP/1.1" 200 2429
+INFO 2025-06-15 19:53:47,278 basehttp 2520 1456 "GET /api/dashboard/student/ HTTP/1.1" 200 2429
+INFO 2025-06-15 19:54:09,003 basehttp 2520 1456 "POST /api/auth/login/ HTTP/1.1" 200 282
+INFO 2025-06-15 19:54:09,176 basehttp 2520 1456 "GET /api/auth/profile/ HTTP/1.1" 200 144
+INFO 2025-06-15 19:54:17,298 basehttp 2520 1456 "OPTIONS /api/dashboard/hod/ HTTP/1.1" 200 0
+INFO 2025-06-15 19:54:17,300 basehttp 2520 32620 "OPTIONS /api/dashboard/hod/ HTTP/1.1" 200 0
+INFO 2025-06-15 19:54:17,410 basehttp 2520 32620 "GET /api/dashboard/hod/ HTTP/1.1" 200 3274
+INFO 2025-06-15 19:54:17,448 basehttp 2520 1456 "GET /api/dashboard/hod/ HTTP/1.1" 200 3274
+INFO 2025-06-15 19:54:44,209 basehttp 2520 1456 "OPTIONS /api/noc/requests/684ed440a37469a474f32f22/approve/ HTTP/1.1" 200 0
+INFO 2025-06-15 19:54:44,228 basehttp 2520 1456 "POST /api/noc/requests/684ed440a37469a474f32f22/approve/ HTTP/1.1" 200 70
+INFO 2025-06-15 19:54:44,288 basehttp 2520 1456 "GET /api/dashboard/hod/ HTTP/1.1" 200 3301
+INFO 2025-06-15 19:55:03,819 basehttp 2520 1456 "POST /api/auth/login/ HTTP/1.1" 200 280
+INFO 2025-06-15 19:55:03,905 basehttp 2520 1456 "GET /api/auth/profile/ HTTP/1.1" 200 144
+WARNING 2025-06-15 19:56:36,379 log 2520 1456 Bad Request: /api/auth/login/
+WARNING 2025-06-15 19:56:36,379 basehttp 2520 1456 "POST /api/auth/login/ HTTP/1.1" 400 67
+INFO 2025-06-15 19:56:56,625 basehttp 2520 1456 "POST /api/auth/login/ HTTP/1.1" 200 280
+INFO 2025-06-15 19:56:56,695 basehttp 2520 1456 "GET /api/auth/profile/ HTTP/1.1" 200 144
+INFO 2025-06-15 19:58:03,407 basehttp 2520 1456 "OPTIONS /api/auth/forgot-password/ HTTP/1.1" 200 0
+WARNING 2025-06-15 19:58:03,411 log 2520 1456 Not Found: /api/auth/forgot-password/
+WARNING 2025-06-15 19:58:03,411 basehttp 2520 1456 "POST /api/auth/forgot-password/ HTTP/1.1" 404 179
+INFO 2025-06-15 19:59:11,371 autoreload 2520 14972 C:\Users\Gowrish\Desktop\My\Connect CITNC\TuteeAIO\accounts\serializers.py changed, reloading.
+INFO 2025-06-15 19:59:13,108 autoreload 29084 6328 Watching for file changes with StatReloader
+INFO 2025-06-15 19:59:25,228 autoreload 29084 6328 C:\Users\Gowrish\Desktop\My\Connect CITNC\TuteeAIO\accounts\views.py changed, reloading.
+INFO 2025-06-15 19:59:26,864 autoreload 3504 14300 Watching for file changes with StatReloader
+INFO 2025-06-15 19:59:52,102 autoreload 3504 14300 C:\Users\Gowrish\Desktop\My\Connect CITNC\TuteeAIO\accounts\views.py changed, reloading.
+INFO 2025-06-15 19:59:53,189 autoreload 26960 23368 Watching for file changes with StatReloader
+INFO 2025-06-15 20:00:03,831 autoreload 26960 23368 C:\Users\Gowrish\Desktop\My\Connect CITNC\TuteeAIO\accounts\urls.py changed, reloading.
+INFO 2025-06-15 20:00:05,245 autoreload 6268 19656 Watching for file changes with StatReloader
+INFO 2025-06-15 20:09:18,169 autoreload 6268 19656 C:\Users\Gowrish\Desktop\My\Connect CITNC\TuteeAIO\accounts\urls.py changed, reloading.
+INFO 2025-06-15 20:09:19,945 autoreload 15424 16932 Watching for file changes with StatReloader
+INFO 2025-06-15 20:10:56,018 autoreload 15564 22260 Watching for file changes with StatReloader
+INFO 2025-06-16 06:01:47,762 autoreload 11368 24720 Watching for file changes with StatReloader
+WARNING 2025-06-16 06:02:34,412 log 11368 30188 Bad Request: /api/auth/forgot-password/
+WARNING 2025-06-16 06:02:34,414 basehttp 11368 30188 "POST /api/auth/forgot-password/ HTTP/1.1" 400 58
+INFO 2025-06-16 06:04:34,138 basehttp 11368 5288 "OPTIONS /api/auth/forgot-password/ HTTP/1.1" 200 0
+WARNING 2025-06-16 06:04:55,212 log 11368 5288 Bad Request: /api/auth/forgot-password/
+INFO 2025-06-16 06:04:55,212 basehttp 11368 5288 - Broken pipe from ('192.168.1.146', 64532)
+INFO 2025-06-16 06:06:29,021 autoreload 20004 4680 Watching for file changes with StatReloader
+INFO 2025-06-16 06:06:38,184 basehttp 20004 20224 "POST /api/auth/forgot-password/ HTTP/1.1" 201 90
+INFO 2025-06-16 06:06:58,024 basehttp 20004 20224 "POST /api/auth/reset-password/ HTTP/1.1" 200 108
+INFO 2025-06-16 06:07:07,083 basehttp 20004 20224 "POST /api/auth/login/ HTTP/1.1" 200 271
+INFO 2025-06-16 06:07:49,439 basehttp 20004 18728 "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+INFO 2025-06-16 06:07:50,417 basehttp 20004 18728 "POST /api/auth/login/ HTTP/1.1" 200 271
+INFO 2025-06-16 06:07:50,529 basehttp 20004 18728 "OPTIONS /api/dashboard/department/ HTTP/1.1" 200 0
+INFO 2025-06-16 06:07:50,538 basehttp 20004 25732 "OPTIONS /api/auth/profile/ HTTP/1.1" 200 0
+INFO 2025-06-16 06:07:50,540 basehttp 20004 12184 "OPTIONS /api/dashboard/department/ HTTP/1.1" 200 0
+INFO 2025-06-16 06:07:50,568 basehttp 20004 12184 "GET /api/auth/profile/ HTTP/1.1" 200 160
+INFO 2025-06-16 06:07:50,591 basehttp 20004 25732 "GET /api/dashboard/department/ HTTP/1.1" 200 791
+INFO 2025-06-16 06:07:50,613 basehttp 20004 12184 "GET /api/dashboard/department/ HTTP/1.1" 200 791
+INFO 2025-06-16 06:08:04,368 basehttp 20004 12184 "GET /api/auth/profile/ HTTP/1.1" 200 160
+INFO 2025-06-16 06:08:04,377 basehttp 20004 25732 "GET /api/auth/profile/ HTTP/1.1" 200 160
+INFO 2025-06-16 06:08:04,662 basehttp 20004 25732 "GET /api/dashboard/department/ HTTP/1.1" 200 791
+INFO 2025-06-16 06:08:04,679 basehttp 20004 12184 "GET /api/dashboard/department/ HTTP/1.1" 200 791
+INFO 2025-06-16 06:08:06,258 basehttp 20004 12184 "GET /api/auth/profile/ HTTP/1.1" 200 160
+INFO 2025-06-16 06:08:06,264 basehttp 20004 25732 "GET /api/auth/profile/ HTTP/1.1" 200 160
+INFO 2025-06-16 06:08:06,342 basehttp 20004 25732 "GET /api/dashboard/department/ HTTP/1.1" 200 791
+INFO 2025-06-16 06:08:06,353 basehttp 20004 12184 "GET /api/dashboard/department/ HTTP/1.1" 200 791
+INFO 2025-06-16 06:08:07,240 basehttp 20004 12184 "GET /api/auth/profile/ HTTP/1.1" 200 160
+INFO 2025-06-16 06:08:07,252 basehttp 20004 25732 "GET /api/auth/profile/ HTTP/1.1" 200 160
+INFO 2025-06-16 06:08:07,332 basehttp 20004 25732 "GET /api/dashboard/department/ HTTP/1.1" 200 791
+INFO 2025-06-16 06:08:07,354 basehttp 20004 12184 "GET /api/dashboard/department/ HTTP/1.1" 200 791
+INFO 2025-06-16 06:08:08,343 basehttp 20004 12184 "GET /api/auth/profile/ HTTP/1.1" 200 160
+INFO 2025-06-16 06:08:08,355 basehttp 20004 25732 "GET /api/auth/profile/ HTTP/1.1" 200 160
+INFO 2025-06-16 06:08:08,457 basehttp 20004 25732 "GET /api/dashboard/department/ HTTP/1.1" 200 791
+INFO 2025-06-16 06:08:08,481 basehttp 20004 12184 "GET /api/dashboard/department/ HTTP/1.1" 200 791
+INFO 2025-06-16 06:08:09,160 basehttp 20004 12184 "GET /api/auth/profile/ HTTP/1.1" 200 160
+INFO 2025-06-16 06:08:09,169 basehttp 20004 25732 "GET /api/auth/profile/ HTTP/1.1" 200 160
+INFO 2025-06-16 06:08:09,243 basehttp 20004 25732 "GET /api/dashboard/department/ HTTP/1.1" 200 791
+INFO 2025-06-16 06:08:09,266 basehttp 20004 12184 "GET /api/dashboard/department/ HTTP/1.1" 200 791
+INFO 2025-06-16 06:08:49,192 basehttp 20004 12184 "GET /api/auth/profile/ HTTP/1.1" 200 160
+INFO 2025-06-16 06:08:49,201 basehttp 20004 25732 "GET /api/auth/profile/ HTTP/1.1" 200 160
+INFO 2025-06-16 06:08:49,326 basehttp 20004 25732 "GET /api/dashboard/department/ HTTP/1.1" 200 791
+INFO 2025-06-16 06:08:49,338 basehttp 20004 12184 "GET /api/dashboard/department/ HTTP/1.1" 200 791
+INFO 2025-06-16 06:08:50,865 basehttp 20004 12184 "GET /api/auth/profile/ HTTP/1.1" 200 160
+INFO 2025-06-16 06:08:50,882 basehttp 20004 25732 "GET /api/auth/profile/ HTTP/1.1" 200 160
+INFO 2025-06-16 06:08:51,023 basehttp 20004 25732 "GET /api/dashboard/department/ HTTP/1.1" 200 791
+INFO 2025-06-16 06:08:51,043 basehttp 20004 12184 "GET /api/dashboard/department/ HTTP/1.1" 200 791
+INFO 2025-06-16 06:08:57,230 basehttp 20004 12184 "GET /api/auth/profile/ HTTP/1.1" 200 160
+INFO 2025-06-16 06:08:57,236 basehttp 20004 25732 "GET /api/auth/profile/ HTTP/1.1" 200 160
+INFO 2025-06-16 06:09:05,128 basehttp 20004 25732 "POST /api/auth/login/ HTTP/1.1" 200 277
+INFO 2025-06-16 06:09:05,184 basehttp 20004 25732 "OPTIONS /api/dashboard/student/ HTTP/1.1" 200 0
+INFO 2025-06-16 06:09:05,184 basehttp 20004 12184 "OPTIONS /api/dashboard/student/ HTTP/1.1" 200 0
+INFO 2025-06-16 06:09:05,195 basehttp 20004 18728 "GET /api/auth/profile/ HTTP/1.1" 200 162
+INFO 2025-06-16 06:09:05,243 basehttp 20004 12184 "GET /api/dashboard/student/ HTTP/1.1" 200 2432
+INFO 2025-06-16 06:09:05,277 basehttp 20004 18728 "GET /api/dashboard/student/ HTTP/1.1" 200 2432
+INFO 2025-06-16 06:09:16,871 basehttp 20004 18728 "POST /api/auth/login/ HTTP/1.1" 200 282
+INFO 2025-06-16 06:09:16,944 basehttp 20004 18728 "GET /api/auth/profile/ HTTP/1.1" 200 144
+INFO 2025-06-16 06:12:55,417 basehttp 20004 18728 "GET /api/auth/profile/ HTTP/1.1" 200 144
+INFO 2025-06-16 06:12:55,422 basehttp 20004 12184 "GET /api/auth/profile/ HTTP/1.1" 200 144
+INFO 2025-06-16 06:12:56,188 basehttp 20004 12184 "OPTIONS /api/dashboard/hod/ HTTP/1.1" 200 0
+INFO 2025-06-16 06:12:56,190 basehttp 20004 18728 "OPTIONS /api/dashboard/hod/ HTTP/1.1" 200 0
+INFO 2025-06-16 06:12:56,245 basehttp 20004 18728 "GET /api/dashboard/hod/ HTTP/1.1" 200 3301
+INFO 2025-06-16 06:12:56,293 basehttp 20004 12184 "GET /api/dashboard/hod/ HTTP/1.1" 200 3301
+INFO 2025-06-16 06:29:11,424 basehttp 20004 30324 "GET /api/dashboard/hod/ HTTP/1.1" 200 3301
+INFO 2025-06-16 06:29:28,039 basehttp 20004 30324 "GET /api/dashboard/hod/ HTTP/1.1" 200 3301
+INFO 2025-06-16 06:41:55,426 basehttp 20004 31004 "GET /api/dashboard/hod/ HTTP/1.1" 200 3301
+INFO 2025-06-16 06:42:01,422 basehttp 20004 31004 "GET /api/dashboard/hod/ HTTP/1.1" 200 3301
+INFO 2025-06-16 06:42:10,462 basehttp 20004 31004 "GET /api/dashboard/hod/ HTTP/1.1" 200 3301
+INFO 2025-06-16 06:43:57,442 basehttp 20004 31004 "POST /api/auth/login/ HTTP/1.1" 200 277
+INFO 2025-06-16 06:43:57,484 basehttp 20004 24732 "GET /api/auth/profile/ HTTP/1.1" 200 162
+INFO 2025-06-16 06:43:57,595 basehttp 20004 31004 "GET /api/dashboard/student/ HTTP/1.1" 200 2432
+INFO 2025-06-16 06:43:57,737 basehttp 20004 24732 "GET /api/dashboard/student/ HTTP/1.1" 200 2432
+INFO 2025-06-16 06:50:11,836 basehttp 20004 6396 "GET /api/auth/profile/ HTTP/1.1" 200 162
+INFO 2025-06-16 06:50:11,843 basehttp 20004 15452 "GET /api/auth/profile/ HTTP/1.1" 200 162
+INFO 2025-06-16 06:57:59,410 basehttp 20004 12432 "OPTIONS /api/noc/requests/ HTTP/1.1" 200 0
+INFO 2025-06-16 06:57:59,458 basehttp 20004 12432 "POST /api/noc/requests/ HTTP/1.1" 201 111
+INFO 2025-06-16 06:57:59,564 basehttp 20004 12432 "GET /api/dashboard/student/ HTTP/1.1" 200 2989
+INFO 2025-06-16 06:57:59,614 basehttp 20004 4928 "GET /api/dashboard/student/ HTTP/1.1" 200 2989
+INFO 2025-06-16 06:58:27,621 basehttp 20004 4928 "POST /api/auth/login/ HTTP/1.1" 200 282
+INFO 2025-06-16 06:58:27,675 basehttp 20004 4928 "GET /api/auth/profile/ HTTP/1.1" 200 144
+INFO 2025-06-16 06:58:29,139 basehttp 20004 4928 "GET /api/dashboard/hod/ HTTP/1.1" 200 4042
+INFO 2025-06-16 06:58:29,197 basehttp 20004 12432 "GET /api/dashboard/hod/ HTTP/1.1" 200 4042
+INFO 2025-06-16 06:59:45,644 basehttp 20004 12432 "GET /api/dashboard/hod/ HTTP/1.1" 200 4042
+INFO 2025-06-16 06:59:58,478 basehttp 20004 12432 "GET /api/dashboard/hod/ HTTP/1.1" 200 4042
+INFO 2025-06-16 07:00:15,493 basehttp 20004 12432 "GET /api/dashboard/hod/ HTTP/1.1" 200 4042
+INFO 2025-06-16 07:00:53,174 basehttp 20004 12432 "GET /api/dashboard/hod/ HTTP/1.1" 200 4042
+INFO 2025-06-16 07:02:28,708 basehttp 20004 12432 "POST /api/auth/login/ HTTP/1.1" 200 271
+INFO 2025-06-16 07:02:28,766 basehttp 20004 4928 "GET /api/auth/profile/ HTTP/1.1" 200 160
+INFO 2025-06-16 07:02:28,783 basehttp 20004 12432 "GET /api/dashboard/department/ HTTP/1.1" 200 1146
+INFO 2025-06-16 07:02:28,806 basehttp 20004 4928 "GET /api/dashboard/department/ HTTP/1.1" 200 1146
+INFO 2025-06-16 07:02:42,801 basehttp 20004 4928 "GET /api/auth/profile/ HTTP/1.1" 200 160
+INFO 2025-06-16 07:02:42,806 basehttp 20004 12432 "GET /api/auth/profile/ HTTP/1.1" 200 160
+INFO 2025-06-16 07:02:42,829 basehttp 20004 12432 "GET /api/dashboard/department/ HTTP/1.1" 200 1146
+INFO 2025-06-16 07:02:42,843 basehttp 20004 4928 "GET /api/dashboard/department/ HTTP/1.1" 200 1146
+INFO 2025-06-16 07:02:59,137 basehttp 20004 4928 "GET /api/auth/profile/ HTTP/1.1" 200 160
+INFO 2025-06-16 07:02:59,152 basehttp 20004 12432 "GET /api/auth/profile/ HTTP/1.1" 200 160
+INFO 2025-06-16 07:02:59,466 basehttp 20004 12432 "GET /api/dashboard/department/ HTTP/1.1" 200 1146
+INFO 2025-06-16 07:02:59,502 basehttp 20004 4928 "GET /api/dashboard/department/ HTTP/1.1" 200 1146
+INFO 2025-06-16 07:04:25,660 autoreload 20004 4680 C:\Users\Gowrish\Desktop\My\Connect CITNC\TuteeAIO\TuteeAIO\api_views.py changed, reloading.
+INFO 2025-06-16 07:04:27,723 autoreload 18452 31952 Watching for file changes with StatReloader
+INFO 2025-06-16 07:05:00,718 autoreload 18452 31952 C:\Users\Gowrish\Desktop\My\Connect CITNC\TuteeAIO\TuteeAIO\api_views.py changed, reloading.
+INFO 2025-06-16 07:05:02,164 autoreload 13936 31224 Watching for file changes with StatReloader
+INFO 2025-06-16 07:05:10,613 basehttp 13936 29168 "GET /api/auth/profile/ HTTP/1.1" 200 160
+INFO 2025-06-16 07:05:10,632 basehttp 13936 26612 "GET /api/auth/profile/ HTTP/1.1" 200 160
+ERROR 2025-06-16 07:05:10,933 log 13936 26612 Internal Server Error: /api/dashboard/department/
+Traceback (most recent call last):
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\rest_framework\views.py", line 515, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\rest_framework\views.py", line 475, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\rest_framework\views.py", line 486, in raise_uncaught_exception
+    raise exc
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\rest_framework\views.py", line 512, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\rest_framework\decorators.py", line 50, in handler
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\rest_framework\views.py", line 498, in dispatch
+    request = self.initialize_request(request, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\rest_framework\views.py", line 397, in initialize_request
+    return Request(
+           ^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\rest_framework\request.py", line 154, in __init__
+    assert isinstance(request, HttpRequest), (
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: The `request` argument must be an instance of `django.http.HttpRequest`, not `rest_framework.request.Request`.
+ERROR 2025-06-16 07:05:10,955 basehttp 13936 26612 "GET /api/dashboard/department/ HTTP/1.1" 500 145
+ERROR 2025-06-16 07:05:10,962 log 13936 29168 Internal Server Error: /api/dashboard/department/
+Traceback (most recent call last):
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\rest_framework\views.py", line 515, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\rest_framework\views.py", line 475, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\rest_framework\views.py", line 486, in raise_uncaught_exception
+    raise exc
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\rest_framework\views.py", line 512, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\rest_framework\decorators.py", line 50, in handler
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\rest_framework\views.py", line 498, in dispatch
+    request = self.initialize_request(request, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\rest_framework\views.py", line 397, in initialize_request
+    return Request(
+           ^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\rest_framework\request.py", line 154, in __init__
+    assert isinstance(request, HttpRequest), (
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: The `request` argument must be an instance of `django.http.HttpRequest`, not `rest_framework.request.Request`.
+ERROR 2025-06-16 07:05:10,965 basehttp 13936 29168 "GET /api/dashboard/department/ HTTP/1.1" 500 145
+INFO 2025-06-16 07:07:02,304 autoreload 13936 31224 C:\Users\Gowrish\Desktop\My\Connect CITNC\TuteeAIO\TuteeAIO\api_views.py changed, reloading.
+INFO 2025-06-16 07:07:03,892 autoreload 17952 20576 Watching for file changes with StatReloader
+INFO 2025-06-16 07:07:09,760 autoreload 17952 20576 C:\Users\Gowrish\Desktop\My\Connect CITNC\TuteeAIO\TuteeAIO\api_views.py changed, reloading.
+INFO 2025-06-16 07:07:11,574 autoreload 240 9932 Watching for file changes with StatReloader
+INFO 2025-06-16 07:07:17,288 autoreload 240 9932 C:\Users\Gowrish\Desktop\My\Connect CITNC\TuteeAIO\TuteeAIO\api_views.py changed, reloading.
+INFO 2025-06-16 07:07:18,887 autoreload 12336 9816 Watching for file changes with StatReloader
+INFO 2025-06-16 07:07:44,074 autoreload 12336 9816 C:\Users\Gowrish\Desktop\My\Connect CITNC\TuteeAIO\TuteeAIO\api_views.py changed, reloading.
+INFO 2025-06-16 07:07:46,017 autoreload 7684 32280 Watching for file changes with StatReloader
+INFO 2025-06-16 07:07:50,724 basehttp 7684 31292 "GET /api/auth/profile/ HTTP/1.1" 200 160
+INFO 2025-06-16 07:07:50,732 basehttp 7684 30584 "GET /api/auth/profile/ HTTP/1.1" 200 160
+ERROR 2025-06-16 07:07:50,789 log 7684 30584 Internal Server Error: /api/dashboard/department/
+Traceback (most recent call last):
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\rest_framework\views.py", line 515, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\rest_framework\views.py", line 475, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\rest_framework\views.py", line 486, in raise_uncaught_exception
+    raise exc
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\rest_framework\views.py", line 512, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\rest_framework\decorators.py", line 50, in handler
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\rest_framework\views.py", line 498, in dispatch
+    request = self.initialize_request(request, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\rest_framework\views.py", line 397, in initialize_request
+    return Request(
+           ^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\rest_framework\request.py", line 154, in __init__
+    assert isinstance(request, HttpRequest), (
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: The `request` argument must be an instance of `django.http.HttpRequest`, not `rest_framework.request.Request`.
+ERROR 2025-06-16 07:07:50,793 basehttp 7684 30584 "GET /api/dashboard/department/ HTTP/1.1" 500 145
+ERROR 2025-06-16 07:07:50,796 log 7684 31292 Internal Server Error: /api/dashboard/department/
+Traceback (most recent call last):
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\rest_framework\views.py", line 515, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\rest_framework\views.py", line 475, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\rest_framework\views.py", line 486, in raise_uncaught_exception
+    raise exc
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\rest_framework\views.py", line 512, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\rest_framework\decorators.py", line 50, in handler
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\rest_framework\views.py", line 498, in dispatch
+    request = self.initialize_request(request, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\rest_framework\views.py", line 397, in initialize_request
+    return Request(
+           ^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\rest_framework\request.py", line 154, in __init__
+    assert isinstance(request, HttpRequest), (
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: The `request` argument must be an instance of `django.http.HttpRequest`, not `rest_framework.request.Request`.
+ERROR 2025-06-16 07:07:50,799 basehttp 7684 31292 "GET /api/dashboard/department/ HTTP/1.1" 500 145
+INFO 2025-06-16 07:09:57,966 autoreload 18736 32300 Watching for file changes with StatReloader
+INFO 2025-06-16 07:10:09,172 autoreload 18736 32300 C:\Users\Gowrish\Desktop\My\Connect CITNC\TuteeAIO\TuteeAIO\api_views.py changed, reloading.
+INFO 2025-06-16 07:10:11,507 autoreload 22432 12464 Watching for file changes with StatReloader
+INFO 2025-06-16 07:10:29,037 autoreload 22432 12464 C:\Users\Gowrish\Desktop\My\Connect CITNC\TuteeAIO\TuteeAIO\api_views.py changed, reloading.
+INFO 2025-06-16 07:10:30,547 autoreload 19968 18312 Watching for file changes with StatReloader
+INFO 2025-06-16 07:11:08,126 autoreload 19968 18312 C:\Users\Gowrish\Desktop\My\Connect CITNC\TuteeAIO\TuteeAIO\api_views.py changed, reloading.
+INFO 2025-06-16 07:11:09,872 autoreload 12220 8632 Watching for file changes with StatReloader
+INFO 2025-06-16 07:11:21,494 autoreload 6224 11320 Watching for file changes with StatReloader
+INFO 2025-06-16 07:11:32,951 autoreload 6224 11320 C:\Users\Gowrish\Desktop\My\Connect CITNC\TuteeAIO\TuteeAIO\api_views.py changed, reloading.
+INFO 2025-06-16 07:11:34,171 autoreload 28600 10312 Watching for file changes with StatReloader
+INFO 2025-06-16 07:11:50,146 autoreload 27028 29236 Watching for file changes with StatReloader
+INFO 2025-06-16 07:12:15,915 autoreload 27028 29236 C:\Users\Gowrish\Desktop\My\Connect CITNC\TuteeAIO\TuteeAIO\api_views.py changed, reloading.
+INFO 2025-06-16 07:12:17,618 autoreload 21568 14432 Watching for file changes with StatReloader
+WARNING 2025-06-16 07:14:16,165 log 21568 29268 Bad Request: /api/auth/login/
+WARNING 2025-06-16 07:14:16,166 basehttp 21568 29268 "POST /api/auth/login/ HTTP/1.1" 400 67
+WARNING 2025-06-16 07:14:42,310 log 21568 29268 Bad Request: /api/auth/login/
+WARNING 2025-06-16 07:14:42,311 basehttp 21568 29268 "POST /api/auth/login/ HTTP/1.1" 400 67
+INFO 2025-06-16 07:15:30,546 basehttp 21568 23020 "POST /api/auth/login/ HTTP/1.1" 200 282
+WARNING 2025-06-16 07:17:09,600 log 21568 23020 Bad Request: /api/auth/login/
+WARNING 2025-06-16 07:17:09,600 basehttp 21568 23020 "POST /api/auth/login/ HTTP/1.1" 400 40
+INFO 2025-06-16 07:19:26,477 autoreload 15188 30300 Watching for file changes with StatReloader
+INFO 2025-06-16 07:20:14,717 basehttp 15188 11120 "POST /api/auth/login/ HTTP/1.1" 200 282
+INFO 2025-06-16 07:20:14,784 basehttp 15188 11120 "GET /api/auth/profile/ HTTP/1.1" 200 144
+INFO 2025-06-16 07:20:17,634 basehttp 15188 11120 "GET /api/dashboard/hod/ HTTP/1.1" 200 4042
+INFO 2025-06-16 07:20:17,724 basehttp 15188 29712 "GET /api/dashboard/hod/ HTTP/1.1" 200 4042
+INFO 2025-06-16 07:20:27,030 basehttp 15188 29712 "GET /api/auth/profile/ HTTP/1.1" 200 144
+INFO 2025-06-16 07:20:27,038 basehttp 15188 11120 "GET /api/auth/profile/ HTTP/1.1" 200 144
+INFO 2025-06-16 07:20:27,281 basehttp 15188 11120 "GET /api/dashboard/hod/ HTTP/1.1" 200 4042
+INFO 2025-06-16 07:20:27,325 basehttp 15188 29712 "GET /api/dashboard/hod/ HTTP/1.1" 200 4042
+INFO 2025-06-16 08:28:10,639 autoreload 24208 7388 Watching for file changes with StatReloader
+INFO 2025-06-16 08:29:46,303 autoreload 13004 13280 Watching for file changes with StatReloader
+INFO 2025-06-16 08:31:08,966 autoreload 15884 14252 Watching for file changes with StatReloader
+INFO 2025-06-16 08:39:31,813 autoreload 8688 23832 Watching for file changes with StatReloader
+ERROR 2025-06-16 08:39:38,149 exception 8688 22500 Invalid HTTP_HOST header: '130.1.47.249:8000'. You may need to add '130.1.47.249' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\utils\deprecation.py", line 128, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\http\request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: '130.1.47.249:8000'. You may need to add '130.1.47.249' to ALLOWED_HOSTS.
+WARNING 2025-06-16 08:39:38,155 log 8688 22500 Bad Request: /
+WARNING 2025-06-16 08:39:38,156 basehttp 8688 22500 "GET / HTTP/1.1" 400 143
+ERROR 2025-06-16 08:39:38,728 exception 8688 28996 Invalid HTTP_HOST header: '130.1.47.249:8000'. You may need to add '130.1.47.249' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\utils\deprecation.py", line 128, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\http\request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: '130.1.47.249:8000'. You may need to add '130.1.47.249' to ALLOWED_HOSTS.
+WARNING 2025-06-16 08:39:38,730 log 8688 28996 Bad Request: /favicon.ico
+WARNING 2025-06-16 08:39:38,730 basehttp 8688 28996 "GET /favicon.ico HTTP/1.1" 400 143
+ERROR 2025-06-16 08:45:00,705 exception 8688 30432 Invalid HTTP_HOST header: '130.1.47.249:8000'. You may need to add '130.1.47.249' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\utils\deprecation.py", line 128, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\http\request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: '130.1.47.249:8000'. You may need to add '130.1.47.249' to ALLOWED_HOSTS.
+WARNING 2025-06-16 08:45:00,707 log 8688 30432 Bad Request: /api/
+WARNING 2025-06-16 08:45:00,708 basehttp 8688 30432 "GET /api/ HTTP/1.1" 400 143
+ERROR 2025-06-16 08:45:12,591 exception 8688 19472 Invalid HTTP_HOST header: '130.1.47.249:8000'. You may need to add '130.1.47.249' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\utils\deprecation.py", line 128, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\http\request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: '130.1.47.249:8000'. You may need to add '130.1.47.249' to ALLOWED_HOSTS.
+WARNING 2025-06-16 08:45:12,593 log 8688 19472 Bad Request: /api/auth/login/
+WARNING 2025-06-16 08:45:12,595 basehttp 8688 19472 "POST /api/auth/login/ HTTP/1.1" 400 143
+INFO 2025-06-16 08:45:41,508 autoreload 8688 23832 C:\Users\Gowrish\Desktop\My\Connect CITNC\TuteeAIO\TuteeAIO\settings.py changed, reloading.
+INFO 2025-06-16 08:45:41,869 autoreload 15884 14252 C:\Users\Gowrish\Desktop\My\Connect CITNC\TuteeAIO\TuteeAIO\settings.py changed, reloading.
+INFO 2025-06-16 08:45:43,291 autoreload 28408 24956 Watching for file changes with StatReloader
+INFO 2025-06-16 08:45:43,669 autoreload 26892 24840 Watching for file changes with StatReloader
+INFO 2025-06-16 08:45:51,570 autoreload 26892 24840 C:\Users\Gowrish\Desktop\My\Connect CITNC\TuteeAIO\TuteeAIO\settings.py changed, reloading.
+INFO 2025-06-16 08:45:52,025 autoreload 28408 24956 C:\Users\Gowrish\Desktop\My\Connect CITNC\TuteeAIO\TuteeAIO\settings.py changed, reloading.
+INFO 2025-06-16 08:45:53,301 autoreload 26148 17096 Watching for file changes with StatReloader
+INFO 2025-06-16 08:45:53,548 autoreload 12984 2784 Watching for file changes with StatReloader
+INFO 2025-06-16 09:02:52,929 autoreload 15592 15692 Watching for file changes with StatReloader
+ERROR 2025-06-16 09:02:59,763 exception 15592 3372 Invalid HTTP_HOST header: '130.1.47.249:8000'. You may need to add '130.1.47.249' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\utils\deprecation.py", line 128, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\http\request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: '130.1.47.249:8000'. You may need to add '130.1.47.249' to ALLOWED_HOSTS.
+WARNING 2025-06-16 09:02:59,768 log 15592 3372 Bad Request: /
+WARNING 2025-06-16 09:02:59,769 basehttp 15592 3372 "GET / HTTP/1.1" 400 143
+ERROR 2025-06-16 09:03:01,245 exception 15592 23844 Invalid HTTP_HOST header: '130.1.47.249:8000'. You may need to add '130.1.47.249' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\utils\deprecation.py", line 128, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\http\request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: '130.1.47.249:8000'. You may need to add '130.1.47.249' to ALLOWED_HOSTS.
+WARNING 2025-06-16 09:03:01,246 log 15592 23844 Bad Request: /favicon.ico
+WARNING 2025-06-16 09:03:01,248 basehttp 15592 23844 "GET /favicon.ico HTTP/1.1" 400 143
+ERROR 2025-06-16 09:03:01,962 exception 15592 28684 Invalid HTTP_HOST header: '130.1.47.249:8000'. You may need to add '130.1.47.249' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\utils\deprecation.py", line 128, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\http\request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: '130.1.47.249:8000'. You may need to add '130.1.47.249' to ALLOWED_HOSTS.
+WARNING 2025-06-16 09:03:01,963 log 15592 28684 Bad Request: /favicon.ico
+WARNING 2025-06-16 09:03:01,964 basehttp 15592 28684 "GET /favicon.ico HTTP/1.1" 400 143
+INFO 2025-06-16 09:04:47,260 basehttp 15592 13116 "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+ERROR 2025-06-16 09:04:47,263 exception 15592 13116 Invalid HTTP_HOST header: '130.1.47.249:8000'. You may need to add '130.1.47.249' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\utils\deprecation.py", line 128, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\http\request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: '130.1.47.249:8000'. You may need to add '130.1.47.249' to ALLOWED_HOSTS.
+WARNING 2025-06-16 09:04:47,265 log 15592 13116 Bad Request: /api/auth/login/
+WARNING 2025-06-16 09:04:47,267 basehttp 15592 13116 "POST /api/auth/login/ HTTP/1.1" 400 143
+ERROR 2025-06-16 09:04:54,704 exception 15592 27152 Invalid HTTP_HOST header: '130.1.47.249:8000'. You may need to add '130.1.47.249' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\utils\deprecation.py", line 128, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\http\request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: '130.1.47.249:8000'. You may need to add '130.1.47.249' to ALLOWED_HOSTS.
+WARNING 2025-06-16 09:04:54,707 log 15592 27152 Bad Request: /api/auth/login/
+WARNING 2025-06-16 09:04:54,707 basehttp 15592 27152 "POST /api/auth/login/ HTTP/1.1" 400 143
+ERROR 2025-06-16 09:04:56,946 exception 15592 15908 Invalid HTTP_HOST header: '130.1.47.249:8000'. You may need to add '130.1.47.249' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\utils\deprecation.py", line 128, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\http\request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: '130.1.47.249:8000'. You may need to add '130.1.47.249' to ALLOWED_HOSTS.
+WARNING 2025-06-16 09:04:56,949 log 15592 15908 Bad Request: /api/auth/login/
+WARNING 2025-06-16 09:04:56,951 basehttp 15592 15908 "POST /api/auth/login/ HTTP/1.1" 400 143
+ERROR 2025-06-16 09:04:57,785 exception 15592 26740 Invalid HTTP_HOST header: '130.1.47.249:8000'. You may need to add '130.1.47.249' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\utils\deprecation.py", line 128, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\http\request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: '130.1.47.249:8000'. You may need to add '130.1.47.249' to ALLOWED_HOSTS.
+WARNING 2025-06-16 09:04:57,787 log 15592 26740 Bad Request: /api/auth/login/
+WARNING 2025-06-16 09:04:57,788 basehttp 15592 26740 "POST /api/auth/login/ HTTP/1.1" 400 143
+ERROR 2025-06-16 09:04:58,607 exception 15592 27060 Invalid HTTP_HOST header: '130.1.47.249:8000'. You may need to add '130.1.47.249' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\utils\deprecation.py", line 128, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\http\request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: '130.1.47.249:8000'. You may need to add '130.1.47.249' to ALLOWED_HOSTS.
+WARNING 2025-06-16 09:04:58,612 log 15592 27060 Bad Request: /api/auth/login/
+WARNING 2025-06-16 09:04:58,615 basehttp 15592 27060 "POST /api/auth/login/ HTTP/1.1" 400 143
+ERROR 2025-06-16 09:05:06,025 exception 15592 25596 Invalid HTTP_HOST header: '130.1.47.249:8000'. You may need to add '130.1.47.249' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\utils\deprecation.py", line 128, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\http\request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: '130.1.47.249:8000'. You may need to add '130.1.47.249' to ALLOWED_HOSTS.
+WARNING 2025-06-16 09:05:06,028 log 15592 25596 Bad Request: /api/auth/login/
+WARNING 2025-06-16 09:05:06,030 basehttp 15592 25596 "POST /api/auth/login/ HTTP/1.1" 400 143
+INFO 2025-06-16 09:05:12,501 autoreload 14008 7400 Watching for file changes with StatReloader
+ERROR 2025-06-16 09:05:15,170 exception 14008 18248 Invalid HTTP_HOST header: '130.1.47.249:8000'. You may need to add '130.1.47.249' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\utils\deprecation.py", line 128, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\http\request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: '130.1.47.249:8000'. You may need to add '130.1.47.249' to ALLOWED_HOSTS.
+WARNING 2025-06-16 09:05:15,175 log 14008 18248 Bad Request: /api/auth/login/
+WARNING 2025-06-16 09:05:15,176 basehttp 14008 18248 "POST /api/auth/login/ HTTP/1.1" 400 143
+ERROR 2025-06-16 09:05:42,801 exception 14008 17716 Invalid HTTP_HOST header: '130.1.47.249:8000'. You may need to add '130.1.47.249' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\utils\deprecation.py", line 128, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\http\request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: '130.1.47.249:8000'. You may need to add '130.1.47.249' to ALLOWED_HOSTS.
+WARNING 2025-06-16 09:05:42,805 log 14008 17716 Bad Request: /api/auth/login/
+WARNING 2025-06-16 09:05:42,807 basehttp 14008 17716 "POST /api/auth/login/ HTTP/1.1" 400 143
+ERROR 2025-06-16 09:06:44,834 exception 14008 3744 Invalid HTTP_HOST header: '130.1.47.249:8000'. You may need to add '130.1.47.249' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\utils\deprecation.py", line 128, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\http\request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: '130.1.47.249:8000'. You may need to add '130.1.47.249' to ALLOWED_HOSTS.
+WARNING 2025-06-16 09:06:44,836 log 14008 3744 Bad Request: /api/
+WARNING 2025-06-16 09:06:44,837 basehttp 14008 3744 "GET /api/ HTTP/1.1" 400 143
+INFO 2025-06-16 09:07:03,696 autoreload 25976 27628 Watching for file changes with StatReloader
+ERROR 2025-06-16 09:08:13,578 exception 25976 23496 Invalid HTTP_HOST header: '130.1.47.249:8000'. You may need to add '130.1.47.249' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\utils\deprecation.py", line 128, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\http\request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: '130.1.47.249:8000'. You may need to add '130.1.47.249' to ALLOWED_HOSTS.
+WARNING 2025-06-16 09:08:13,582 log 25976 23496 Bad Request: /api/auth/login/
+WARNING 2025-06-16 09:08:13,583 basehttp 25976 23496 "POST /api/auth/login/ HTTP/1.1" 400 143
+INFO 2025-06-16 09:08:39,119 basehttp 25976 796 "POST /api/auth/login/ HTTP/1.1" 200 282
+INFO 2025-06-16 09:09:22,652 autoreload 25976 27628 C:\Users\Gowrish\Desktop\My\Connect CITNC\TuteeAIO\TuteeAIO\settings.py changed, reloading.
+INFO 2025-06-16 09:09:24,175 autoreload 18056 8084 Watching for file changes with StatReloader
+INFO 2025-06-16 09:10:16,531 autoreload 29128 32588 Watching for file changes with StatReloader
+INFO 2025-06-16 09:10:41,533 autoreload 18056 8084 C:\Users\Gowrish\Desktop\My\Connect CITNC\TuteeAIO\TuteeAIO\settings.py changed, reloading.
+INFO 2025-06-16 09:10:42,077 autoreload 29128 32588 C:\Users\Gowrish\Desktop\My\Connect CITNC\TuteeAIO\TuteeAIO\settings.py changed, reloading.
+INFO 2025-06-16 09:10:43,127 autoreload 1652 1844 Watching for file changes with StatReloader
+INFO 2025-06-16 09:10:43,576 autoreload 28840 6716 Watching for file changes with StatReloader
+INFO 2025-06-16 09:11:24,602 autoreload 7224 26184 Watching for file changes with StatReloader
+ERROR 2025-06-16 09:11:47,837 exception 7224 18208 Invalid HTTP_HOST header: '130.1.47.249:8000'. You may need to add '130.1.47.249' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\utils\deprecation.py", line 128, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\http\request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: '130.1.47.249:8000'. You may need to add '130.1.47.249' to ALLOWED_HOSTS.
+WARNING 2025-06-16 09:11:47,840 log 7224 18208 Bad Request: /api/auth/login/
+WARNING 2025-06-16 09:11:47,841 basehttp 7224 18208 "POST /api/auth/login/ HTTP/1.1" 400 143
+ERROR 2025-06-16 09:12:03,215 exception 7224 9624 Invalid HTTP_HOST header: '130.1.47.249:8000'. You may need to add '130.1.47.249' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\utils\deprecation.py", line 128, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\http\request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: '130.1.47.249:8000'. You may need to add '130.1.47.249' to ALLOWED_HOSTS.
+WARNING 2025-06-16 09:12:03,218 log 7224 9624 Bad Request: /api/
+WARNING 2025-06-16 09:12:03,218 basehttp 7224 9624 "GET /api/ HTTP/1.1" 400 143
+ERROR 2025-06-16 09:12:49,082 exception 7224 18676 Invalid HTTP_HOST header: '130.1.47.249:8000'. You may need to add '130.1.47.249' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\utils\deprecation.py", line 128, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\http\request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: '130.1.47.249:8000'. You may need to add '130.1.47.249' to ALLOWED_HOSTS.
+WARNING 2025-06-16 09:12:49,084 log 7224 18676 Bad Request: /api/
+WARNING 2025-06-16 09:12:49,084 basehttp 7224 18676 "GET /api/ HTTP/1.1" 400 143
+INFO 2025-06-16 09:13:43,019 basehttp 7224 15664 "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+INFO 2025-06-16 09:13:44,148 basehttp 7224 15664 "POST /api/auth/login/ HTTP/1.1" 200 282
+INFO 2025-06-16 09:13:44,340 basehttp 7224 15664 "OPTIONS /api/auth/profile/ HTTP/1.1" 200 0
+INFO 2025-06-16 09:13:44,354 basehttp 7224 15664 "GET /api/auth/profile/ HTTP/1.1" 200 144
+INFO 2025-06-16 09:17:01,329 autoreload 7224 26184 C:\Users\Gowrish\Desktop\My\Connect CITNC\TuteeAIO\TuteeAIO\settings.py changed, reloading.
+INFO 2025-06-16 09:17:03,113 autoreload 12540 14324 Watching for file changes with StatReloader
+INFO 2025-06-16 09:17:29,414 autoreload 32496 11656 Watching for file changes with StatReloader
+INFO 2025-06-16 09:17:41,355 basehttp 32496 27836 "GET / HTTP/1.1" 200 1745
+ERROR 2025-06-16 09:17:47,960 exception 32496 14756 Invalid HTTP_HOST header: '130.1.47.249:8000'. You may need to add '130.1.47.249' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\utils\deprecation.py", line 128, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gowrish\AppData\Roaming\Python\Python312\site-packages\django\http\request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: '130.1.47.249:8000'. You may need to add '130.1.47.249' to ALLOWED_HOSTS.
+WARNING 2025-06-16 09:17:47,963 log 32496 14756 Bad Request: /
+WARNING 2025-06-16 09:17:47,965 basehttp 32496 14756 "GET / HTTP/1.1" 400 143
+INFO 2025-06-16 09:18:07,007 autoreload 32496 11656 C:\Users\Gowrish\Desktop\My\Connect CITNC\TuteeAIO\TuteeAIO\settings.py changed, reloading.
+INFO 2025-06-16 09:18:08,838 autoreload 32292 1688 Watching for file changes with StatReloader
+INFO 2025-06-16 09:18:12,616 autoreload 32292 1688 C:\Users\Gowrish\Desktop\My\Connect CITNC\TuteeAIO\TuteeAIO\settings.py changed, reloading.
+INFO 2025-06-16 09:18:14,317 autoreload 29192 30108 Watching for file changes with StatReloader
+INFO 2025-06-16 09:18:27,937 autoreload 14984 18200 Watching for file changes with StatReloader
+INFO 2025-06-16 09:18:48,914 basehttp 14984 15908 "GET / HTTP/1.1" 200 1745
+INFO 2025-06-16 09:19:20,047 basehttp 14984 15908 "OPTIONS /api/auth/login/ HTTP/1.1" 200 179
+INFO 2025-06-16 09:19:27,708 basehttp 14984 8172 "POST /api/auth/login/ HTTP/1.1" 200 282
+INFO 2025-06-16 09:19:27,804 basehttp 14984 8172 "OPTIONS /api/auth/profile/ HTTP/1.1" 200 0
+INFO 2025-06-16 09:19:27,831 basehttp 14984 8172 "GET /api/auth/profile/ HTTP/1.1" 200 144
+INFO 2025-06-16 09:19:29,336 basehttp 14984 8172 "OPTIONS /api/dashboard/hod/ HTTP/1.1" 200 0
+INFO 2025-06-16 09:19:29,344 basehttp 14984 20992 "OPTIONS /api/dashboard/hod/ HTTP/1.1" 200 0
+INFO 2025-06-16 09:19:29,461 basehttp 14984 20992 "GET /api/dashboard/hod/ HTTP/1.1" 200 4042
+INFO 2025-06-16 09:19:29,534 basehttp 14984 8172 "GET /api/dashboard/hod/ HTTP/1.1" 200 4042
+WARNING 2025-06-16 09:19:45,086 log 14984 15908 Forbidden: /api/dashboard/student/
+WARNING 2025-06-16 09:19:45,087 basehttp 14984 15908 "OPTIONS /api/dashboard/student/ HTTP/1.1" 403 58
+INFO 2025-06-16 09:20:16,256 basehttp 14984 8172 "GET /api/auth/profile/ HTTP/1.1" 200 144
+INFO 2025-06-16 09:20:16,264 basehttp 14984 20992 "GET /api/auth/profile/ HTTP/1.1" 200 144
+INFO 2025-06-16 09:20:16,592 basehttp 14984 20992 "GET /api/dashboard/hod/ HTTP/1.1" 200 4042
+INFO 2025-06-16 09:20:16,676 basehttp 14984 8172 "GET /api/dashboard/hod/ HTTP/1.1" 200 4042
+INFO 2025-06-16 09:20:19,100 basehttp 14984 8172 "GET /api/auth/profile/ HTTP/1.1" 200 144
+INFO 2025-06-16 09:20:19,115 basehttp 14984 20992 "GET /api/auth/profile/ HTTP/1.1" 200 144
+INFO 2025-06-16 09:20:19,324 basehttp 14984 20992 "GET /api/dashboard/hod/ HTTP/1.1" 200 4042
+INFO 2025-06-16 09:20:19,436 basehttp 14984 8172 "GET /api/dashboard/hod/ HTTP/1.1" 200 4042
+WARNING 2025-06-16 09:20:48,426 log 14984 8172 Bad Request: /api/auth/login/
+WARNING 2025-06-16 09:20:48,427 basehttp 14984 8172 "POST /api/auth/login/ HTTP/1.1" 400 67
+INFO 2025-06-16 09:21:01,982 basehttp 14984 8172 "POST /api/auth/login/ HTTP/1.1" 200 282
+INFO 2025-06-16 09:21:02,055 basehttp 14984 8172 "GET /api/auth/profile/ HTTP/1.1" 200 144
+INFO 2025-06-16 09:21:20,092 basehttp 14984 8172 "POST /api/auth/login/ HTTP/1.1" 200 277
+INFO 2025-06-16 09:21:20,219 basehttp 14984 8172 "OPTIONS /api/dashboard/student/ HTTP/1.1" 200 0
+INFO 2025-06-16 09:21:20,240 basehttp 14984 8172 "OPTIONS /api/dashboard/student/ HTTP/1.1" 200 0
+INFO 2025-06-16 09:21:20,240 basehttp 14984 20992 "GET /api/auth/profile/ HTTP/1.1" 200 162
+INFO 2025-06-16 09:21:20,337 basehttp 14984 30156 "GET /api/dashboard/student/ HTTP/1.1" 200 2989
+INFO 2025-06-16 09:21:20,401 basehttp 14984 20992 "GET /api/dashboard/student/ HTTP/1.1" 200 2989
+INFO 2025-06-16 09:23:06,242 basehttp 14984 7108 "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+INFO 2025-06-16 09:23:06,894 basehttp 14984 7108 "POST /api/auth/login/ HTTP/1.1" 200 277
+INFO 2025-06-16 09:23:07,239 basehttp 14984 7108 "OPTIONS /api/dashboard/student/ HTTP/1.1" 200 0
+INFO 2025-06-16 09:23:07,559 basehttp 14984 32536 "OPTIONS /api/dashboard/student/ HTTP/1.1" 200 0
+INFO 2025-06-16 09:23:07,627 basehttp 14984 7108 "GET /api/dashboard/student/ HTTP/1.1" 200 2989
+INFO 2025-06-16 09:23:07,736 basehttp 14984 7108 "GET /api/dashboard/student/ HTTP/1.1" 200 2989
+INFO 2025-06-16 09:23:07,881 basehttp 14984 31536 "OPTIONS /api/auth/profile/ HTTP/1.1" 200 0
+INFO 2025-06-16 09:23:09,241 basehttp 14984 31536 "GET /api/auth/profile/ HTTP/1.1" 200 162
+INFO 2025-06-16 09:28:11,879 basehttp 14984 22624 "GET /api/auth/profile/ HTTP/1.1" 200 162
+INFO 2025-06-16 09:28:12,018 basehttp 14984 22624 "GET /api/auth/profile/ HTTP/1.1" 200 162
+INFO 2025-06-16 09:28:12,138 basehttp 14984 9720 "GET /api/dashboard/student/ HTTP/1.1" 200 2989
+INFO 2025-06-16 09:28:12,218 basehttp 14984 22624 "GET /api/dashboard/student/ HTTP/1.1" 200 2989
+WARNING 2025-06-16 09:28:31,327 log 14984 20800 Forbidden: /api/auth/profile/
+WARNING 2025-06-16 09:28:31,329 basehttp 14984 20800 "GET /api/auth/profile/ HTTP/1.1" 403 27
+WARNING 2025-06-16 09:28:31,335 log 14984 22388 Forbidden: /api/auth/profile/
+WARNING 2025-06-16 09:28:31,336 basehttp 14984 22388 "GET /api/auth/profile/ HTTP/1.1" 403 27

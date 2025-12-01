@@ -1,0 +1,264 @@
+import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext';
+import api from '../../services/api';
+import { toast } from 'react-toastify';
+import { 
+  CreditCardIcon, 
+  DocumentTextIcon, 
+  CheckCircleIcon,
+  ExclamationCircleIcon 
+} from '../../components/common/Icons';
+
+const FeesDashboard = () => {
+  const { user } = useAuth();
+  const navigate = useNavigate();
+  const [loading, setLoading] = useState(true);
+  const [feeData, setFeeData] = useState(null);
+  const [recentTransactions, setRecentTransactions] = useState([]);
+
+  useEffect(() => {
+    fetchFeeData();
+    fetchRecentTransactions();
+  }, []);
+
+  const fetchFeeData = async () => {
+    try {
+      const response = await api.get('/fees/pending');
+      setFeeData(response.data.data);
+    } catch (error) {
+      console.error('Fetch fee data error:', error);
+      toast.error('Failed to load fee information');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const fetchRecentTransactions = async () => {
+    try {
+      const response = await api.get('/fees/history?limit=5');
+      setRecentTransactions(response.data.data.transactions);
+    } catch (error) {
+      console.error('Fetch transactions error:', error);
+    }
+  };
+
+  const downloadReceipt = async (transactionId) => {
+    try {
+      const response = await api.get(`/fees/receipt/${transactionId}`, {
+        responseType: 'blob'
+      });
+
+      const blob = new Blob([response.data], { type: 'application/pdf' });
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `receipt-${transactionId}.pdf`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.URL.revokeObjectURL(url);
+
+      toast.success('Receipt downloaded successfully');
+    } catch (error) {
+      console.error('Download receipt error:', error);
+      toast.error('Failed to download receipt');
+    }
+  };
+
+  const getPaymentModeLabel = (mode) => {
+    const modes = {
+      CASH: 'Cash',
+      CARD: 'Card',
+      UPI: 'UPI',
+      NET_BANKING: 'Net Banking',
+      CHEQUE: 'Cheque',
+      DEMAND_DRAFT: 'DD'
+    };
+    return modes[mode] || mode;
+  };
+
+  const getStatusBadge = (status) => {
+    const styles = {
+      COMPLETED: 'bg-green-100 text-green-800',
+      PENDING: 'bg-yellow-100 text-yellow-800',
+      FAILED: 'bg-red-100 text-red-800'
+    };
+    return styles[status] || 'bg-gray-100 text-gray-800';
+  };
+
+  if (loading) {
+    return (
+      <div className="flex justify-center items-center min-h-screen">
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="container mx-auto px-4 py-8">
+      <div className="mb-8">
+        <h1 className="text-3xl font-bold text-gray-900">Fee Management</h1>
+        <p className="text-gray-600 mt-2">View your fee details and payment history</p>
+      </div>
+
+      {/* Fee Summary Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        {/* Total Fee Card */}
+        <div className="bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg shadow-lg p-6 text-white">
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="text-lg font-semibold">Total Fee</h3>
+            <DocumentTextIcon className="h-8 w-8 opacity-80" />
+          </div>
+          <p className="text-3xl font-bold">
+            ₹{feeData?.totalFee?.toLocaleString('en-IN') || '0'}
+          </p>
+          <p className="text-blue-100 text-sm mt-2">
+            Academic Year: {feeData?.academicYear}
+          </p>
+        </div>
+
+        {/* Paid Amount Card */}
+        <div className="bg-gradient-to-br from-green-500 to-green-600 rounded-lg shadow-lg p-6 text-white">
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="text-lg font-semibold">Paid Amount</h3>
+            <CheckCircleIcon className="h-8 w-8 opacity-80" />
+          </div>
+          <p className="text-3xl font-bold">
+            ₹{feeData?.paidAmount?.toLocaleString('en-IN') || '0'}
+          </p>
+          <p className="text-green-100 text-sm mt-2">
+            {feeData?.paidAmount > 0 ? 'Payment received' : 'No payments yet'}
+          </p>
+        </div>
+
+        {/* Pending Amount Card */}
+        <div className="bg-gradient-to-br from-orange-500 to-orange-600 rounded-lg shadow-lg p-6 text-white">
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="text-lg font-semibold">Pending Amount</h3>
+            <ExclamationCircleIcon className="h-8 w-8 opacity-80" />
+          </div>
+          <p className="text-3xl font-bold">
+            ₹{feeData?.pendingAmount?.toLocaleString('en-IN') || '0'}
+          </p>
+          <p className="text-orange-100 text-sm mt-2">
+            {feeData?.pendingAmount > 0 ? 'Payment due' : 'All cleared'}
+          </p>
+        </div>
+      </div>
+
+      {/* Fee Breakdown */}
+      {feeData?.breakdown && (
+        <div className="bg-white rounded-lg shadow-md p-6 mb-8">
+          <h2 className="text-xl font-bold text-gray-900 mb-4">Fee Breakdown</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="border rounded-lg p-4">
+              <p className="text-gray-600 text-sm">Tuition Fee</p>
+              <p className="text-2xl font-bold text-gray-900">
+                ₹{feeData.breakdown.tuitionFee?.toLocaleString('en-IN')}
+              </p>
+            </div>
+            <div className="border rounded-lg p-4">
+              <p className="text-gray-600 text-sm">Exam Fee</p>
+              <p className="text-2xl font-bold text-gray-900">
+                ₹{feeData.breakdown.examFee?.toLocaleString('en-IN')}
+              </p>
+            </div>
+            <div className="border rounded-lg p-4">
+              <p className="text-gray-600 text-sm">Library Fee</p>
+              <p className="text-2xl font-bold text-gray-900">
+                ₹{feeData.breakdown.libraryFee?.toLocaleString('en-IN')}
+              </p>
+            </div>
+            <div className="border rounded-lg p-4">
+              <p className="text-gray-600 text-sm">Other Fees</p>
+              <p className="text-2xl font-bold text-gray-900">
+                ₹{feeData.breakdown.otherFees?.toLocaleString('en-IN')}
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Recent Transactions */}
+      <div className="bg-white rounded-lg shadow-md p-6">
+        <div className="flex justify-between items-center mb-4">
+          <h2 className="text-xl font-bold text-gray-900">Recent Transactions</h2>
+          <button
+            onClick={() => navigate('/fees/history')}
+            className="text-blue-600 hover:text-blue-800 font-medium"
+          >
+            View All →
+          </button>
+        </div>
+
+        {recentTransactions.length === 0 ? (
+          <div className="text-center py-12">
+            <CreditCardIcon className="h-16 w-16 text-gray-300 mx-auto mb-4" />
+            <p className="text-gray-500">No transactions yet</p>
+          </div>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="min-w-full divide-y divide-gray-200">
+              <thead className="bg-gray-50">
+                <tr>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    Date
+                  </th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    Receipt No
+                  </th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    Amount
+                  </th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    Mode
+                  </th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    Status
+                  </th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    Action
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="bg-white divide-y divide-gray-200">
+                {recentTransactions.map((txn) => (
+                  <tr key={txn.id} className="hover:bg-gray-50">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                      {new Date(txn.paidAt).toLocaleDateString('en-IN')}
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                      {txn.receiptNumber}
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm font-semibold text-gray-900">
+                      ₹{parseFloat(txn.amountPaid).toLocaleString('en-IN')}
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                      {getPaymentModeLabel(txn.paymentMode)}
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${getStatusBadge(txn.status)}`}>
+                        {txn.status}
+                      </span>
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm">
+                      <button
+                        onClick={() => downloadReceipt(txn.id)}
+                        className="text-blue-600 hover:text-blue-900 font-medium"
+                      >
+                        Download Receipt
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default FeesDashboard;
